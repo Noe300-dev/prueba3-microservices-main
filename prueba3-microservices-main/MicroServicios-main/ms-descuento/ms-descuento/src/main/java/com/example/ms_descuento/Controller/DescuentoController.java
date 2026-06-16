@@ -12,10 +12,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.Operation;
+import lombok.extern.slf4j.Slf4j;
 
 import com.example.ms_descuento.Model.Descuento;
 import com.example.ms_descuento.Service.DescuentoService;
-
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/descuentos")
 public class DescuentoController {
@@ -40,15 +41,14 @@ public class DescuentoController {
     @PutMapping("*{id}")
     @Operation(summary = "actualiza de a un descuento", description = "obten una actualizacion de todos los descuentos")
     public Descuento actualizar(@PathVariable Long id, @RequestBody Descuento descuento){
-        //log.info("INFORMACION: Alguien actualiza un juego"); 
+        log.info("INFORMACION: Alguien actualiza un juego"); 
         return serv.actualizar(descuento);
     }
     @DeleteMapping("/{id}")
     @Operation(summary = "elimina de a un juego", description = "eliminacion de juegos")
-    public String eliminar(@PathVariable Long id){
-                    //log.info("INFORMACION: Alguien elimina algún juego"); 
-
-        return serv.eliminar(id);
+    public void eliminar(@PathVariable Long id){
+                    log.info("INFORMACION: Alguien elimina algún juego"); 
+       serv.eliminar(id);
     }
     @GetMapping("/juego/{juego}")
     public List <Descuento> buscarPorJuego(@PathVariable Long juegoId){
