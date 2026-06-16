@@ -1,0 +1,18 @@
+package com.example.ms_catalogo.Config;
+
+import org.springframework.context.annotation.Bean;
+
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+
+public class SwaggerConfig {
+@Bean
+    public OpenAPI customopenAi(){
+        return new OpenAPI()
+                .info(new Info()
+                        .title("Api 2026 Juegos")
+                         .version("1.0")
+                         .description("documentacion de la API para el sistema"));
+        }
+
+}
